@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f4ed">
+  <meta name="description" content="Testez vos connaissances sur les cultures marocaines avec le quiz Rihla.">
+  <title>Quiz culturel — Rihla</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper:#fbf6ed; --white:#fffdfa; --ink:#25231f; --muted:#71695f; --green:#174b40; --orange:#c95836; --line:#e9dac7; --serif:"Playfair Display",Georgia,serif; --sans:"DM Sans",Arial,sans-serif; }
+    * { box-sizing:border-box; } body { min-height:100vh; display:flex; flex-direction:column; margin:0; color:var(--ink); background:var(--paper); font-family:var(--sans); }
+    a { color:inherit; text-decoration:none; } .wrap { width:min(1050px,calc(100% - 42px)); margin:auto; }
+    .topbar { position:sticky; top:0; z-index:3; border-bottom:1px solid #e8e2d6d9; background:#f7f4edeF; backdrop-filter:blur(12px); }
+    .nav { min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { display:flex; align-items:center; gap:10px; font-size:14px; font-weight:700; letter-spacing:-.04em; }
+    .mark { width:34px; height:34px; display:grid; place-items:center; border-radius:50%; color:#f5e8c9; background:var(--green); font:20px var(--serif); }
+    .links { display:flex; gap:25px; color:#595a52; font-size:12px; } .links a:hover,.links a[aria-current="page"]{color:var(--orange)}
+    main { flex:1; padding:70px 0 76px; }
+    .quiz-layout { display:grid; grid-template-columns:.75fr 1.25fr; gap:60px; align-items:center; }
+    .eyebrow { color:var(--orange); font-size:10px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+    h1 { margin:14px 0; font:500 clamp(43px,6vw,65px)/1.08 var(--serif); letter-spacing:-.04em; }
+    .intro { max-width:360px; color:var(--muted); font-size:13px; line-height:1.8; }
+    .facts { margin-top:28px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:11px; line-height:1.8; }
+    .quiz-photo { height:195px; margin-top:24px; overflow:hidden; border-radius:3px 52px 3px 3px; background:#d8ccb8; }
+    .quiz-photo img { width:100%; height:100%; display:block; object-fit:cover; object-position:center 55%; }
+    .quiz-card { padding:clamp(22px,5vw,45px); border:1px solid var(--line); background:var(--white); box-shadow:0 15px 45px #24251f0a; }
+    .progress-row { display:flex; justify-content:space-between; gap:12px; margin-bottom:11px; color:var(--muted); font-size:11px; }
+    .progress { height:4px; overflow:hidden; margin-bottom:29px; background:#eee9df; }
+    .progress span { width:20%; height:100%; display:block; background:var(--orange); transition:width .25s ease; }
+    .question { min-height:70px; margin:0 0 20px; font:500 25px/1.35 var(--serif); }
+    .answers { display:grid; gap:9px; }
+    .answer { min-height:48px; display:flex; align-items:center; gap:12px; padding:10px 13px; border:1px solid var(--line); color:#45463f; background:transparent; text-align:left; font-size:12px; cursor:pointer; transition:border .16s ease,background .16s ease; }
+    .answer:hover:not(:disabled) { border-color:var(--green); background:#214f4008; }
+    .answer:focus-visible,.next:focus-visible,.restart:focus-visible { outline:3px solid #c76d4566; outline-offset:2px; }
+    .answer:disabled { cursor:default; }
+    .answer.correct { border-color:#438469; color:#214f40; background:#e6f0e9; }
+    .answer.incorrect { border-color:#c76d45; color:#8d482e; background:#fbede6; }
+    .answer-mark { width:22px; height:22px; display:grid; flex:none; place-items:center; border:1px solid currentColor; border-radius:50%; font-size:10px; }
+    .feedback { min-height:44px; padding-top:13px; color:var(--muted); font-size:12px; line-height:1.6; }
+    .quiz-actions { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:7px; }
+    .score { color:var(--muted); font-size:11px; }
+    .next,.restart { min-height:42px; padding:0 17px; border:0; border-radius:2px; color:white; background:var(--green); font-size:11px; font-weight:700; cursor:pointer; }
+    .next:disabled { opacity:.45; cursor:not-allowed; }
+    .result { padding:16px 0 10px; text-align:center; }
+    .result .medal { font-size:38px; }
+    .result h2 { margin:12px 0; font:500 34px var(--serif); }
+    .result p { color:var(--muted); font-size:13px; line-height:1.8; }
+    .restart { margin-top:10px; }
+    footer { padding:23px 0; border-top:1px solid var(--line); color:var(--muted); font-size:11px; }
+    footer .wrap { display:flex; justify-content:space-between; gap:16px; }
+    @media(max-width:720px){main{padding:48px 0}.quiz-layout{grid-template-columns:1fr;gap:26px}.quiz-card{padding:23px}.facts{margin-top:19px}.quiz-photo{height:220px}}
+    @media(max-width:460px){.wrap{width:calc(100% - 32px)}.links{gap:12px;font-size:11px}.links a:not([aria-current="page"]):nth-child(n+4){display:none}.question{font-size:22px}footer .wrap{flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <header class="topbar"><nav class="nav wrap" aria-label="Navigation principale">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">ر</span><span>RIHLA<span style="color:var(--orange)">.</span></span></a>
+    <div class="links"><a href="index.html">Accueil</a><a href="arts.html">Arts</a><a href="musique.html">Musique</a><a href="galerie.html">Galerie</a><a href="parcours.html">Itinéraire</a><a href="traditions.html">Patrimoine</a><a href="quiz.html" aria-current="page">Quiz</a><a href="espace-visiteurs.html">Espace visiteurs</a><a href="a-propos.html">À propos</a></div>
+  </nav></header>
+  <main><div class="quiz-layout wrap">
+    <section>
+      <div class="eyebrow">Une petite escale ludique</div>
+      <h1>Connaissez-vous le Maroc&nbsp;?</h1>
+      <p class="intro">Cinq questions pour explorer les musiques, les métiers d'art et les traditions marocaines. Pas besoin d'être expert : la curiosité suffit.</p>
+      <p class="facts">Choisissez une réponse pour découvrir une explication, puis passez à la suivante. Votre score s'affiche à la fin.</p>
+      <div class="quiz-photo"><img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Dunes du Sahara marocain baignées par la lumière du soir" loading="lazy"></div>
+    </section>
+    <section class="quiz-card" aria-label="Quiz culturel">
+      <div id="quizContent">
+        <div class="progress-row"><span id="questionCounter">Question 1 / 5</span><span id="scoreCounter">Score : 0</span></div>
+        <div class="progress" role="progressbar" aria-label="Progression du quiz" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1"><span id="progressBar"></span></div>
+        <h2 class="question" id="questionText"></h2>
+        <div class="answers" id="answerList"></div>
+        <p class="feedback" id="feedback" aria-live="polite"></p>
+        <div class="quiz-actions"><span class="score">Rihla · culture en partage</span><button class="next" id="nextButton" type="button" disabled>Suivant →</button></div>
+      </div>
+      <div class="result" id="resultPanel" hidden aria-live="polite"></div>
+    </section>
+  </div></main>
+  <footer><div class="wrap"><a href="index.html">← Retour à l'accueil</a><span>Rihla · carnet culturel du Maroc</span></div></footer>
+  <script>
+    const questions = [
+      { question: "Quel art assemble de petites pièces colorées pour former des motifs géométriques ?", choices: ["Le zellige", "La dinanderie", "Le tissage"], answer: 0, note: "Le zellige est une mosaïque de carreaux de terre cuite taillés et assemblés à la main." },
+      { question: "Quel instrument à trois cordes accompagne des chants hassanis du Sahara ?", choices: ["Le oud", "Le tidinit", "La flûte"], answer: 1, note: "Le tidinit est un luth traditionnel que l'on entend dans les répertoires hassanis." },
+      { question: "Quelle musique est étroitement liée aux confréries et aux rythmes de l'Afrique subsaharienne ?", choices: ["La musique gnawa", "Le chaâbi", "Le malhoun"], answer: 0, note: "La musique gnawa est un héritage vivant, porté notamment par le guembri, les crotales et le chant." },
+      { question: "Quel vêtement est souvent associé aux grandes occasions et aux broderies ?", choices: ["Le caftan", "La gandoura de travail", "Le burnous"], answer: 0, note: "Le caftan est une tenue de cérémonie qui se décline selon les villes, les matières et les savoir-faire." },
+      { question: "Dans quelle ville se trouve la célèbre place Jemaa el-Fna ?", choices: ["Tanger", "Marrakech", "Oujda"], answer: 1, note: "Au cœur de Marrakech, la place Jemaa el-Fna est un lieu de rencontres, de récits et de spectacles populaires." }
+    ];
+    let questionIndex = 0;
+    let score = 0;
+    let answered = false;
+    const answerList = document.getElementById("answerList");
+    const nextButton = document.getElementById("nextButton");
+
+    function renderQuestion() {
+      const current = questions[questionIndex];
+      answered = false;
+      document.getElementById("questionCounter").textContent = `Question ${questionIndex + 1} / ${questions.length}`;
+      document.getElementById("scoreCounter").textContent = `Score : ${score}`;
+      document.getElementById("progressBar").style.width = `${((questionIndex + 1) / questions.length) * 100}%`;
+      document.querySelector(".progress").setAttribute("aria-valuenow", String(questionIndex + 1));
+      document.getElementById("questionText").textContent = current.question;
+      document.getElementById("feedback").textContent = "";
+      nextButton.disabled = true;
+      nextButton.textContent = questionIndex === questions.length - 1 ? "Voir mon résultat →" : "Suivant →";
+      answerList.replaceChildren();
+
+      current.choices.forEach((choice, index) => {
+        const button = document.createElement("button");
+        button.className = "answer";
+        button.type = "button";
+        const marker = document.createElement("span");
+        marker.className = "answer-mark";
+        marker.textContent = String.fromCharCode(65 + index);
+        button.append(marker, document.createTextNode(choice));
+        button.addEventListener("click", () => selectAnswer(index));
+        answerList.append(button);
+      });
+    }
+
+    function selectAnswer(selectedIndex) {
+      if (answered) return;
+      answered = true;
+      const current = questions[questionIndex];
+      const buttons = answerList.querySelectorAll(".answer");
+      buttons.forEach((button, index) => {
+        button.disabled = true;
+        if (index === current.answer) button.classList.add("correct");
+        else if (index === selectedIndex) button.classList.add("incorrect");
+      });
+      const isCorrect = selectedIndex === current.answer;
+      if (isCorrect) score += 1;
+      document.getElementById("scoreCounter").textContent = `Score : ${score}`;
+      document.getElementById("feedback").textContent = `${isCorrect ? "Bonne réponse !" : "Pas tout à fait."} ${current.note}`;
+      nextButton.disabled = false;
+    }
+
+    function showResult() {
+      document.getElementById("quizContent").hidden = true;
+      const resultPanel = document.getElementById("resultPanel");
+      const message = score === questions.length
+        ? "Incroyable, vous avez l'âme d'un grand voyageur !"
+        : score >= 3
+          ? "Belle escale : vous connaissez déjà bien ses traditions."
+          : "Chaque voyage est une découverte. Continuez votre exploration !";
+      resultPanel.innerHTML = `<div class="medal" aria-hidden="true">${score >= 4 ? "✦" : "❋"}</div><h2>${score} / ${questions.length}</h2><p>${message}</p><button class="restart" id="restartButton" type="button">Recommencer le quiz</button>`;
+      resultPanel.hidden = false;
+      document.getElementById("restartButton").addEventListener("click", () => {
+        questionIndex = 0;
+        score = 0;
+        resultPanel.hidden = true;
+        document.getElementById("quizContent").hidden = false;
+        renderQuestion();
+      });
+    }
+
+    nextButton.addEventListener("click", () => {
+      if (!answered) return;
+      if (questionIndex === questions.length - 1) showResult();
+      else { questionIndex += 1; renderQuestion(); }
+    });
+    renderQuestion();
+  </script>
+  <script src="assistant.js" defer></script>
+</body>
+</html>

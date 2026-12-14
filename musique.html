@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fbf6ed">
+  <meta name="description" content="Explorez les styles musicaux du Maroc, écoutez un extrait sous licence et découvrez 20 artistes marocains sur Spotify.">
+  <title>Musique du Maroc — Rihla</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper:#fbf6ed; --white:#fffdfa; --ink:#25231f; --muted:#71695f;
+      --green:#174b40; --orange:#c95836; --line:#e9dac7; --saffron:#e4a834;
+      --blue:#387c9c; --rose:#bb5275; --serif:"Playfair Display",Georgia,serif;
+      --sans:"DM Sans",Arial,sans-serif;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:90px; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:var(--sans); }
+    a { color:inherit; text-decoration:none; }
+    button,input { font:inherit; }
+    .wrap { width:min(1130px,calc(100% - 44px)); margin:auto; }
+    .topbar { position:sticky; top:0; z-index:5; border-bottom:1px solid #e9dac7d9; background:#fbf6edf2; backdrop-filter:blur(14px); }
+    .nav { min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { display:flex; align-items:center; gap:10px; font-size:14px; font-weight:700; letter-spacing:-.04em; }
+    .mark { width:34px; height:34px; display:grid; place-items:center; border-radius:50%; color:#f5e8c9; background:var(--green); font:20px var(--serif); }
+    .links { display:flex; gap:18px; color:#595a52; font-size:12px; }
+    .links a:hover,.links a[aria-current="page"] { color:var(--orange); }
+    .hero { position:relative; min-height:375px; display:flex; align-items:center; overflow:hidden; color:white; background:#5a4739; }
+    .hero img { position:absolute; inset:0; width:100%; height:100%; display:block; object-fit:cover; object-position:center 55%; }
+    .hero::after { position:absolute; inset:0; content:""; background:linear-gradient(90deg,#122a28dc,#173f39a8 50%,#173f393d); }
+    .hero-copy { position:relative; z-index:1; width:min(1130px,calc(100% - 44px)); margin:auto; padding:60px 0; }
+    .eyebrow { color:#f1bd61; font-size:10px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
+    h1 { max-width:660px; margin:15px 0 12px; font:500 clamp(43px,7vw,72px)/1.07 var(--serif); letter-spacing:-.04em; }
+    .hero-copy p { max-width:535px; margin:0; color:#ffffffdb; font-size:14px; line-height:1.8; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:23px; }
+    .hero-actions a { min-height:42px; display:inline-flex; align-items:center; padding:0 15px; border:1px solid #ffffff8a; font-size:11px; font-weight:700; }
+    .hero-actions a:first-child { border-color:#efb54c; color:#28231b; background:#efb54c; }
+    .intro { padding:55px 0 21px; }
+    .intro h2,.artists-heading h2 { margin:10px 0 9px; font:500 clamp(30px,4.5vw,43px)/1.15 var(--serif); letter-spacing:-.025em; }
+    .intro p,.artists-heading p { max-width:650px; margin:0; color:var(--muted); font-size:13px; line-height:1.8; }
+    .styles { display:grid; grid-template-columns:repeat(4,1fr); gap:15px; padding:13px 0 51px; }
+    .style-card { overflow:hidden; border:1px solid var(--line); background:var(--white); }
+    .style-card[hidden] { display:none; }
+    .style-image { height:157px; overflow:hidden; background:#d6c3a9; }
+    .style-image img { width:100%; height:100%; display:block; object-fit:cover; transition:transform .4s ease; }
+    .style-card:hover .style-image img { transform:scale(1.045); }
+    .style-copy { padding:15px 15px 16px; }
+    .style-type { color:var(--orange); font-size:9px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; }
+    .style-copy h3 { margin:7px 0; font:500 19px var(--serif); }
+    .style-copy p { min-height:77px; margin:0; color:var(--muted); font-size:11px; line-height:1.7; }
+    .listen-link { display:inline-block; margin-top:10px; color:var(--green); font-size:10px; font-weight:700; }
+    .sound-lab { display:grid; grid-template-columns:1fr 1fr; gap:25px; align-items:center; margin:0 0 70px; padding:28px; color:white; background:linear-gradient(120deg,#174b40,#236e6b); }
+    .sound-lab .eyebrow { color:#f1bd61; }
+    .sound-lab h2 { margin:9px 0; font:500 clamp(25px,3vw,34px)/1.2 var(--serif); }
+    .sound-lab p { margin:0; color:#ffffffd0; font-size:11px; line-height:1.75; }
+    .audio-box { padding:17px; color:var(--ink); background:var(--white); }
+    .audio-box strong { display:block; margin-bottom:9px; font:500 17px var(--serif); }
+    .audio-box audio { width:100%; height:39px; }
+    .credit { display:block; margin-top:9px; color:var(--muted); font-size:9px; line-height:1.65; }
+    .credit a { color:var(--green); text-decoration:underline; text-underline-offset:2px; }
+    .upload { display:block; margin-top:14px; padding-top:13px; border-top:1px solid var(--line); }
+    .upload label { display:block; margin-bottom:7px; color:var(--green); font-size:10px; font-weight:700; }
+    .upload input { width:100%; font-size:10px; }
+    .upload-status { min-height:14px; margin-top:5px !important; color:var(--muted) !important; font-size:9px !important; }
+    .artists-section { padding:55px 0 75px; background:#f2e8d8; }
+    .artists-heading { display:flex; align-items:end; justify-content:space-between; gap:25px; margin-bottom:22px; }
+    .artists-note { max-width:260px; color:var(--muted); font-size:10px; line-height:1.7; }
+    .artist-tools { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:15px; margin-bottom:17px; }
+    .genre-filters { display:flex; flex-wrap:wrap; gap:7px; }
+    .genre-button { min-height:34px; padding:0 12px; border:1px solid #dfcfba; border-radius:25px; color:#5f574c; background:transparent; font-size:10px; cursor:pointer; }
+    .genre-button.active,.genre-button:hover { border-color:var(--green); color:white; background:var(--green); }
+    .artist-count { color:var(--muted); font-size:10px; }
+    .artist-storage-status { min-height:16px; margin:-6px 0 12px; color:#8d482e; font-size:10px; }
+    .artist-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+    .artist-card { display:grid; grid-template-columns:38px 1fr; gap:9px; align-items:start; min-height:105px; padding:13px; border:1px solid #e8dccb; background:var(--white); }
+    .artist-card[hidden] { display:none; }
+    .artist-number { width:31px; height:31px; display:grid; place-items:center; border-radius:50%; color:white; background:var(--rose); font:14px var(--serif); }
+    .artist-card:nth-child(4n+2) .artist-number { background:var(--blue); }
+    .artist-card:nth-child(4n+3) .artist-number { background:#bc7625; }
+    .artist-card:nth-child(4n+4) .artist-number { background:var(--green); }
+    .artist-info h3 { margin:1px 0 4px; font:500 16px/1.3 var(--serif); }
+    .artist-info p { min-height:27px; margin:0 0 8px; color:var(--muted); font-size:9px; line-height:1.5; }
+    .artist-actions { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+    .spotify-link,.favorite-artist,.playlist-add { min-height:26px; display:inline-flex; align-items:center; justify-content:center; padding:0 8px; border:1px solid var(--green); color:var(--green); background:transparent; font-size:9px; font-weight:700; cursor:pointer; }
+    .spotify-link { color:white; background:var(--green); }
+    .favorite-artist[aria-pressed="true"] { border-color:#d8a43e; color:#553f15; background:#ffedc5; }
+    .playlist-add { color:white; background:var(--green); }
+    .empty-state { grid-column:1/-1; padding:35px; color:var(--muted); text-align:center; font:500 20px var(--serif); }
+    .playlist { margin-top:27px; padding:19px; border:1px solid #ddcdb9; background:#fffdfa; }
+    .playlist-top { display:flex; align-items:center; justify-content:space-between; gap:15px; }
+    .playlist-top h3 { margin:0; font:500 22px var(--serif); }
+    .playlist-clear { padding:8px 11px; border:1px solid var(--line); color:var(--green); background:transparent; font-size:9px; cursor:pointer; }
+    .playlist-list { display:flex; flex-wrap:wrap; gap:7px; margin-top:13px; }
+    .playlist-empty { margin:10px 0 0; color:var(--muted); font-size:10px; }
+    .playlist-item { display:inline-flex; align-items:center; gap:9px; padding:7px 10px; color:white; background:var(--green); font-size:10px; }
+    .playlist-item a { text-decoration:underline; text-underline-offset:2px; }
+    .playlist-item button { border:0; color:white; background:transparent; cursor:pointer; }
+    .spotify-note { margin:14px 0 0; color:var(--muted); font-size:9px; line-height:1.7; }
+    footer { padding:22px 0; border-top:1px solid var(--line); color:var(--muted); font-size:11px; }
+    footer .wrap { display:flex; justify-content:space-between; gap:16px; }
+    @media(max-width:850px) { .styles{grid-template-columns:repeat(2,1fr)}.artist-grid{grid-template-columns:repeat(2,1fr)} }
+    @media(max-width:600px) {
+      .wrap,.hero-copy{width:calc(100% - 34px)} .hero{min-height:345px}
+      .links{gap:12px;font-size:11px}.links a:not([aria-current="page"]):nth-child(n+4){display:none}
+      .intro{padding-top:43px}.styles{grid-template-columns:1fr}.style-image{height:200px}
+      .style-copy p{min-height:0}.sound-lab{grid-template-columns:1fr;gap:17px;padding:20px}
+      .artists-heading{align-items:flex-start;flex-direction:column;gap:9px}.artists-note{max-width:500px}
+      .artist-grid{grid-template-columns:1fr}.artist-card{min-height:86px}
+      .artists-section{padding:42px 0 55px}.artist-tools{align-items:flex-start;flex-direction:column}
+      .playlist{padding:15px}.playlist-top h3{font-size:19px}footer .wrap{flex-direction:column}
+    }
+    @media(prefers-reduced-motion:reduce) { html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important} }
+  </style>
+</head>
+<body>
+  <header class="topbar"><nav class="nav wrap" aria-label="Navigation principale">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">ر</span><span>RIHLA<span style="color:var(--orange)">.</span></span></a>
+    <div class="links"><a href="index.html">Accueil</a><a href="arts.html">Arts</a><a href="musique.html" aria-current="page">Musique</a><a href="galerie.html">Galerie</a><a href="parcours.html">Itinéraire</a><a href="traditions.html">Patrimoine</a><a href="a-propos.html">À propos</a></div>
+  </nav></header>
+  <main>
+    <section class="hero">
+      <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&amp;fit=crop&amp;w=1800&amp;q=85" alt="" fetchpriority="high">
+      <div class="hero-copy"><div class="eyebrow">Une mosaïque de rythmes</div><h1>Le Maroc se raconte en musique.</h1><p>Des chants gnawa aux nouvelles voix du rap, partez à la découverte de traditions et de scènes qui se répondent, se transforment et vivent au présent.</p><div class="hero-actions"><a href="#styles">Explorer les styles ↓</a><a href="#artistes">Les 20 artistes →</a></div></div>
+    </section>
+    <section class="wrap" id="styles">
+      <div class="intro"><div class="eyebrow">Des musiques au pluriel</div><h2>Un pays, mille façons de l'entendre.</h2><p>Les catégories sont des repères : les artistes traversent souvent plusieurs styles et les traditions diffèrent d'une région à l'autre.</p></div>
+      <div class="styles" id="stylesGrid">
+        <article class="style-card"><div class="style-image"><img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Instruments et équipements dans un studio de musique" loading="lazy"></div><div class="style-copy"><span class="style-type">Tradition savante</span><h3>Arabo-andalouse</h3><p>Al-âla et répertoires andalous : des ensembles, des noubas et une poésie musicale transmise et interprétée au fil des générations.</p><a class="listen-link" href="https://open.spotify.com/search/musique%20andalouse%20marocaine" target="_blank" rel="noopener noreferrer">Explorer sur Spotify ↗</a></div></article>
+        <article class="style-card"><div class="style-image"><img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Interprète en concert" loading="lazy"></div><div class="style-copy"><span class="style-type">Rythmes &amp; mémoire</span><h3>Gnawa</h3><p>Le guembri, les crotales qraqeb et les chants construisent une musique spirituelle et festive portée par des maâlems et leurs communautés.</p><a class="listen-link" href="https://open.spotify.com/search/gnawa%20maroc" target="_blank" rel="noopener noreferrer">Explorer sur Spotify ↗</a></div></article>
+        <article class="style-card"><div class="style-image"><img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Public rassemblé à un concert" loading="lazy"></div><div class="style-copy"><span class="style-type">Chansons populaires</span><h3>Chaâbi</h3><p>Une grande famille de chansons populaires qui accompagne les fêtes, les scènes et le quotidien. Le chaâbi varie beaucoup selon les lieux.</p><a class="listen-link" href="https://open.spotify.com/search/chaabi%20marocain" target="_blank" rel="noopener noreferrer">Explorer sur Spotify ↗</a></div></article>
+        <article class="style-card"><div class="style-image"><img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Danse en mouvement sur scène" loading="lazy"></div><div class="style-copy"><span class="style-type">Langues &amp; régions</span><h3>Musiques amazighes</h3><p>Chants, poésie et danses collectives comme l'ahwach ou l'ahidous expriment des histoires locales, en plusieurs langues amazighes.</p><a class="listen-link" href="https://open.spotify.com/search/musique%20amazighe%20maroc" target="_blank" rel="noopener noreferrer">Explorer sur Spotify ↗</a></div></article>
+        <article class="style-card"><div class="style-image"><img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Lumières et public lors d'un concert" loading="lazy"></div><div class="style-copy"><span class="style-type">Parole &amp; poésie</span><h3>Malhoun</h3><p>Une poésie chantée en darija, parfois accompagnée par des instruments traditionnels. La voix et les mots en sont le cœur.</p><a class="listen-link" href="https://open.spotify.com/search/malhoun%20marocain" target="_blank" rel="noopener noreferrer">Explorer sur Spotify ↗</a></div></article>
+        <article class="style-card"><div class="style-image"><img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Voix et musique sur une scène contemporaine" loading="lazy"></div><div class="style-copy"><span class="style-type">Scène contemporaine</span><h3>Pop &amp; fusion</h3><p>Pop, soul et influences internationales se croisent avec des langues, des rythmes et des sensibilités du Maroc contemporain.</p><a class="listen-link" href="https://open.spotify.com/search/pop%20marocaine" target="_blank" rel="noopener noreferrer">Explorer sur Spotify ↗</a></div></article>
+        <article class="style-card"><div class="style-image"><img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Ambiance d'un spectacle et éclairage de scène" loading="lazy"></div><div class="style-copy"><span class="style-type">Nouvelles voix</span><h3>Rap &amp; hip-hop</h3><p>Une scène diverse où les artistes abordent leur époque, leurs quartiers et leurs expériences à travers plusieurs langues.</p><a class="listen-link" href="https://open.spotify.com/search/rap%20marocain" target="_blank" rel="noopener noreferrer">Explorer sur Spotify ↗</a></div></article>
+        <article class="style-card"><div class="style-image"><img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Artistes et public pendant un concert" loading="lazy"></div><div class="style-copy"><span class="style-type">L'Oriental</span><h3>Raï &amp; chansons de l'Est</h3><p>À l'Est, les musiques populaires dialoguent avec les traditions voisines et les parcours des artistes de la région.</p><a class="listen-link" href="https://open.spotify.com/search/rai%20marocain" target="_blank" rel="noopener noreferrer">Explorer sur Spotify ↗</a></div></article>
+      </div>
+    </section>
+
+    <section class="wrap sound-lab" aria-labelledby="sampleTitle">
+      <div><div class="eyebrow">Une écoute autorisée</div><h2 id="sampleTitle">Une ambiance instrumentale inspirée du Maroc.</h2><p>Ce morceau est une composition instrumentale contemporaine, pas un enregistrement traditionnel marocain. Écoutez-le avec son attribution et sa licence.</p></div>
+      <div class="audio-box">
+        <strong>Morocco Sting — Kevin MacLeod</strong>
+        <audio controls preload="none" src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Morocco%20Sting.mp3">Votre navigateur ne prend pas en charge la lecture audio.</audio>
+        <span class="credit">Musique : Kevin MacLeod · <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100441" target="_blank" rel="noopener noreferrer">fiche du morceau et conditions</a> · licence <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>.</span>
+        <div class="upload"><label for="sampleUpload">Écouter un extrait MP3 que vous êtes autorisé à utiliser</label><input id="sampleUpload" type="file" accept="audio/mpeg,audio/mp3,audio/ogg,audio/wav"><p class="upload-status" id="uploadStatus" aria-live="polite">Le fichier reste sur votre appareil : il n'est pas envoyé sur le site.</p><audio id="localPlayer" controls preload="metadata" hidden></audio></div>
+      </div>
+    </section>
+
+    <section class="artists-section" id="artistes">
+      <div class="wrap">
+        <div class="artists-heading"><div><div class="eyebrow">Une sélection pour commencer</div><h2>20 artistes marocains à découvrir.</h2><p>Des pionniers de la chanson populaire aux nouvelles voix du rap et de la fusion.</p></div><p class="artists-note">Sélection éditoriale, sans classement commercial. Les styles indiqués sont des repères : un artiste peut en traverser plusieurs.</p></div>
+        <div class="artist-tools">
+          <div class="genre-filters" role="group" aria-label="Filtrer les artistes par style">
+            <button class="genre-button active" type="button" data-genre="tout" aria-pressed="true">Tous</button>
+            <button class="genre-button" type="button" data-genre="gnawa" aria-pressed="false">Gnawa</button>
+            <button class="genre-button" type="button" data-genre="chaabi" aria-pressed="false">Chaâbi</button>
+            <button class="genre-button" type="button" data-genre="amazigh" aria-pressed="false">Amazigh</button>
+            <button class="genre-button" type="button" data-genre="pop" aria-pressed="false">Pop</button>
+            <button class="genre-button" type="button" data-genre="rap" aria-pressed="false">Rap</button>
+            <button class="genre-button" type="button" data-genre="fusion" aria-pressed="false">Fusion</button>
+            <button class="genre-button" type="button" data-genre="favoris" aria-pressed="false">♥ Mes favoris</button>
+          </div>
+          <span class="artist-count" id="artistCount" aria-live="polite"></span>
+        </div>
+        <p class="artist-storage-status" id="artistStorageStatus" role="status" aria-live="polite"></p>
+        <div class="artist-grid" id="artistGrid"></div>
+        <section class="playlist" aria-labelledby="playlistTitle">
+          <div class="playlist-top"><h3 id="playlistTitle">Ma sélection Spotify</h3><button class="playlist-clear" id="clearPlaylist" type="button">Vider la sélection</button></div>
+          <div class="playlist-list" id="playlistList" aria-live="polite"></div>
+          <p class="playlist-empty" id="playlistEmpty">Ajoutez des artistes depuis la liste pour préparer votre sélection. Le bouton Spotify ouvre directement la recherche de l'artiste.</p>
+          <p class="spotify-note">Rihla ne diffuse ni ne stocke les titres des artistes. Les liens ouvrent Spotify ; leur disponibilité dépend de la plateforme et de votre compte.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><a href="index.html">← Retour à l'accueil</a><span>Rihla · une culture à écouter</span></div></footer>
+  <script>
+    const artists = [
+      {name:"Nass El Ghiwane",genres:["chaabi","fusion"],style:"Chanson populaire · héritage"},
+      {name:"Jil Jilala",genres:["chaabi"],style:"Chanson populaire · patrimoine"},
+      {name:"Hamid El Kasri",genres:["gnawa"],style:"Gnawa · guembri"},
+      {name:"Maalem Mahmoud Guinea",genres:["gnawa"],style:"Gnawa · maâlem"},
+      {name:"Fatima Tabaamrant",genres:["amazigh"],style:"Chanson amazighe"},
+      {name:"Izenzaren",genres:["amazigh"],style:"Musique amazighe · Souss"},
+      {name:"Najat Aatabou",genres:["chaabi"],style:"Chaâbi · chanson populaire"},
+      {name:"Abdelaziz Stati",genres:["chaabi"],style:"Chaâbi marocain"},
+      {name:"Samira Said",genres:["pop"],style:"Pop · chanson arabe"},
+      {name:"Asma Lmnawar",genres:["pop"],style:"Pop · chanson marocaine"},
+      {name:"Saad Lamjarred",genres:["pop"],style:"Pop · scène contemporaine"},
+      {name:"Douzi",genres:["pop"],style:"Pop · raï"},
+      {name:"Hatim Ammor",genres:["pop"],style:"Pop · chanson marocaine"},
+      {name:"Hoba Hoba Spirit",genres:["fusion"],style:"Rock · fusion"},
+      {name:"ElGrandeToto",genres:["rap"],style:"Rap · hip-hop"},
+      {name:"Dizzy DROS",genres:["rap"],style:"Rap marocain"},
+      {name:"Muslim",genres:["rap"],style:"Rap · hip-hop"},
+      {name:"Manal Benchlikha (Manal)",genres:["rap","pop"],style:"Rap · pop"},
+      {name:"Oum",genres:["fusion"],style:"Soul · jazz · fusion"},
+      {name:"Hindi Zahra",genres:["fusion"],style:"Folk · jazz · fusion"}
+    ];
+    let activeGenre = "tout";
+    const artistGrid = document.getElementById("artistGrid");
+    const artistCount = document.getElementById("artistCount");
+    const playlistList = document.getElementById("playlistList");
+    const playlistEmpty = document.getElementById("playlistEmpty");
+    const artistStorageStatus = document.getElementById("artistStorageStatus");
+    let canPersistArtistData = true;
+
+    function loadArtistSet(key) {
+      try {
+        const saved = localStorage.getItem(key);
+        if (!saved) return new Set();
+        const values = JSON.parse(saved);
+        if (!Array.isArray(values) || values.some(value => typeof value !== "string" || !artists.some(artist => artist.name === value))) {
+          throw new Error("Données de sélection invalides.");
+        }
+        return new Set(values);
+      } catch (error) {
+        canPersistArtistData = false;
+        artistStorageStatus.textContent = "Les favoris et sélections enregistrés sont illisibles ou inaccessibles. Ils ne seront pas écrasés.";
+        return new Set();
+      }
+    }
+
+    let favorites = loadArtistSet("rihlaMusicFavorites");
+    let playlist = loadArtistSet("rihlaMusicPlaylist");
+
+    function saveArtistData() {
+      if (!canPersistArtistData) return;
+      try {
+        localStorage.setItem("rihlaMusicFavorites", JSON.stringify([...favorites]));
+        localStorage.setItem("rihlaMusicPlaylist", JSON.stringify([...playlist]));
+      } catch (error) {
+        canPersistArtistData = false;
+        artistStorageStatus.textContent = "Impossible d’enregistrer vos favoris dans ce navigateur ; les changements seront temporaires.";
+      }
+    }
+
+    function spotifySearchUrl(name) {
+      return `https://open.spotify.com/search/${encodeURIComponent(name)}`;
+    }
+
+    function renderArtists() {
+      artistGrid.replaceChildren();
+      const visibleArtists = artists
+        .map((artist, index) => ({...artist,index}))
+        .filter(artist => activeGenre === "tout"
+          || (activeGenre === "favoris" ? favorites.has(artist.name) : artist.genres.includes(activeGenre)));
+
+      visibleArtists.forEach(artist => {
+        const card = document.createElement("article");
+        card.className = "artist-card";
+        const number = document.createElement("span");
+        number.className = "artist-number";
+        number.textContent = String(artist.index + 1).padStart(2,"0");
+        const info = document.createElement("div");
+        info.className = "artist-info";
+        const heading = document.createElement("h3");
+        heading.textContent = artist.name;
+        const style = document.createElement("p");
+        style.textContent = artist.style;
+        const actions = document.createElement("div");
+        actions.className = "artist-actions";
+        const spotify = document.createElement("a");
+        spotify.className = "spotify-link";
+        spotify.href = spotifySearchUrl(artist.name);
+        spotify.target = "_blank";
+        spotify.rel = "noopener noreferrer";
+        spotify.textContent = "Écouter sur Spotify ↗";
+        const favorite = document.createElement("button");
+        favorite.className = "favorite-artist";
+        favorite.type = "button";
+        favorite.textContent = favorites.has(artist.name) ? "♥ Favori" : "♡ Favori";
+        favorite.setAttribute("aria-pressed", String(favorites.has(artist.name)));
+        favorite.setAttribute("aria-label", `${favorites.has(artist.name) ? "Retirer" : "Ajouter"} ${artist.name} ${favorites.has(artist.name) ? "des" : "aux"} favoris`);
+        favorite.addEventListener("click", () => {
+          if (favorites.has(artist.name)) favorites.delete(artist.name);
+          else favorites.add(artist.name);
+          saveArtistData();
+          renderArtists();
+        });
+        const add = document.createElement("button");
+        add.className = "playlist-add";
+        add.type = "button";
+        add.textContent = playlist.has(artist.name) ? "Ajouté ✓" : "+ Sélection";
+        add.setAttribute("aria-pressed", String(playlist.has(artist.name)));
+        add.addEventListener("click", () => {
+          if (playlist.has(artist.name)) playlist.delete(artist.name);
+          else playlist.add(artist.name);
+          saveArtistData();
+          renderArtists();
+          renderPlaylist();
+        });
+        actions.append(spotify,favorite,add);
+        info.append(heading,style,actions);
+        card.append(number,info);
+        artistGrid.append(card);
+      });
+
+      if (!visibleArtists.length) {
+        const empty = document.createElement("p");
+        empty.className = "empty-state";
+        empty.textContent = "Aucun artiste dans ce filtre pour l'instant. Ajoutez-en depuis un autre style.";
+        artistGrid.append(empty);
+      }
+      artistCount.textContent = `${visibleArtists.length} artiste${visibleArtists.length === 1 ? "" : "s"}`;
+    }
+
+    function renderPlaylist() {
+      playlistList.replaceChildren();
+      playlist.forEach(name => {
+        const item = document.createElement("span");
+        item.className = "playlist-item";
+        const link = document.createElement("a");
+        link.href = spotifySearchUrl(name);
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = name;
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.setAttribute("aria-label", `Retirer ${name} de ma sélection`);
+        remove.textContent = "×";
+        remove.addEventListener("click", () => {
+          playlist.delete(name);
+          saveArtistData();
+          renderArtists();
+          renderPlaylist();
+        });
+        item.append(link,remove);
+        playlistList.append(item);
+      });
+      playlistEmpty.hidden = playlist.size > 0;
+    }
+
+    document.querySelectorAll(".genre-button").forEach(button => {
+      button.addEventListener("click", () => {
+        activeGenre = button.dataset.genre;
+        document.querySelectorAll(".genre-button").forEach(filter => {
+          const selected = filter === button;
+          filter.classList.toggle("active",selected);
+          filter.setAttribute("aria-pressed",String(selected));
+        });
+        renderArtists();
+      });
+    });
+
+    document.getElementById("clearPlaylist").addEventListener("click", () => {
+      playlist.clear();
+      saveArtistData();
+      renderArtists();
+      renderPlaylist();
+    });
+
+    const uploadInput = document.getElementById("sampleUpload");
+    const localPlayer = document.getElementById("localPlayer");
+    const uploadStatus = document.getElementById("uploadStatus");
+    let localAudioUrl = null;
+    uploadInput.addEventListener("change", () => {
+      const file = uploadInput.files && uploadInput.files[0];
+      if (!file) return;
+      if (!file.type.startsWith("audio/") && !/\.(mp3|ogg|wav)$/i.test(file.name)) {
+        uploadStatus.textContent = "Choisissez un fichier audio MP3, OGG ou WAV.";
+        uploadInput.value = "";
+        return;
+      }
+      if (localAudioUrl) URL.revokeObjectURL(localAudioUrl);
+      localAudioUrl = URL.createObjectURL(file);
+      localPlayer.src = localAudioUrl;
+      localPlayer.hidden = false;
+      uploadStatus.textContent = `Lecture locale : ${file.name}. Le fichier n'est pas transmis.`;
+      localPlayer.load();
+    });
+    window.addEventListener("beforeunload", () => {
+      if (localAudioUrl) URL.revokeObjectURL(localAudioUrl);
+    });
+
+    renderArtists();
+    renderPlaylist();
+  </script>
+  <script src="assistant.js" defer></script>
+</body>
+</html>

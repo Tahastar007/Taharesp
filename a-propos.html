@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f4ed">
+  <meta name="description" content="Découvrez Rihla, son contenu, ses objectifs et son développeur : GUEZRI Mohammed Taha.">
+  <title>À propos de Rihla — Les cultures du Maroc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper:#fbf6ed; --white:#fffdfa; --ink:#25231f; --muted:#71695f; --green:#174b40; --orange:#c95836; --line:#e9dac7; --serif:"Playfair Display",Georgia,serif; --sans:"DM Sans",Arial,sans-serif; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:90px; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:var(--sans); }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(1100px,calc(100% - 44px)); margin:auto; }
+    .topbar { position:sticky; top:0; z-index:5; border-bottom:1px solid #e8e2d6d9; background:#f7f4edef; backdrop-filter:blur(14px); }
+    .nav { min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:22px; }
+    .brand { display:flex; align-items:center; gap:10px; font-size:14px; font-weight:700; letter-spacing:-.04em; }
+    .mark { width:34px; height:34px; display:grid; place-items:center; border-radius:50%; color:#f5e8c9; background:var(--green); font:20px var(--serif); }
+    .links { display:flex; gap:20px; color:#595a52; font-size:12px; }
+    .links a:hover,.links a[aria-current="page"] { color:var(--orange); }
+    main { overflow:hidden; }
+    .hero { position:relative; padding:86px 0 76px; }
+    .hero::after { position:absolute; top:20px; right:-130px; width:430px; height:430px; border:1px solid #d5b78880; border-radius:50%; box-shadow:0 0 0 32px #d5b78819,0 0 0 68px #d5b78812; content:""; pointer-events:none; }
+    .hero-copy { position:relative; z-index:1; max-width:790px; }
+    .eyebrow { color:var(--orange); font-size:10px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
+    h1 { max-width:760px; margin:17px 0 18px; font:500 clamp(43px,7vw,76px)/1.07 var(--serif); letter-spacing:-.04em; }
+    .hero p { max-width:620px; margin:0; color:var(--muted); font-size:15px; line-height:1.85; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:11px; margin-top:26px; }
+    .hero-actions a { display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:0 16px; border:1px solid var(--green); color:var(--green); font-size:11px; font-weight:700; transition:background .2s,color .2s; }
+    .hero-actions a:first-child,.hero-actions a:hover { color:white; background:var(--green); }
+    section.content { padding:0 0 72px; }
+    .section-heading { display:flex; justify-content:space-between; align-items:end; gap:22px; margin-bottom:23px; }
+    h2 { margin:10px 0 0; font:500 clamp(30px,4vw,43px)/1.15 var(--serif); letter-spacing:-.025em; }
+    .section-heading p { max-width:380px; margin:0; color:var(--muted); font-size:12px; line-height:1.75; }
+    .goal-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:13px; }
+    .goal { min-height:190px; padding:21px; border:1px solid var(--line); background:var(--white); }
+    .goal-number { color:var(--orange); font-size:10px; font-weight:700; letter-spacing:.16em; }
+    .goal h3 { margin:28px 0 9px; font:500 21px/1.2 var(--serif); }
+    .goal p { margin:0; color:var(--muted); font-size:11px; line-height:1.75; }
+    .contents { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; border:1px solid var(--line); background:var(--line); }
+    .content-link { min-height:126px; display:flex; flex-direction:column; align-items:flex-start; padding:18px 20px; background:var(--white); transition:background .2s; }
+    .content-link:hover { background:#f2e8d8; }
+    .content-link span { color:var(--orange); font-size:9px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+    .content-link strong { margin:8px 0 5px; font:500 19px var(--serif); }
+    .content-link small { color:var(--muted); font-size:10px; line-height:1.6; }
+    .developer { display:grid; grid-template-columns:1fr auto; align-items:center; gap:25px; padding:34px; color:#f8f3e7; background:var(--green); }
+    .developer .eyebrow { color:#e5b383; }
+    .developer h2 { margin:11px 0 8px; }
+    .developer p { margin:0; color:#f5f2e4c9; font-size:12px; line-height:1.7; }
+    .developer-name { padding:14px 18px; border:1px solid #ffffff48; font:500 clamp(19px,3vw,27px) var(--serif); white-space:nowrap; }
+    .project-card { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:16px; margin-top:12px; padding:16px 18px; border:1px solid var(--line); background:var(--white); }
+    .project-mark { width:48px; height:48px; display:grid; place-items:center; border-radius:50%; color:white; background:var(--orange); font:500 20px var(--serif); }
+    .project-card span { display:block; color:var(--orange); font-size:9px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+    .project-card strong { display:block; margin-top:4px; font:500 17px var(--serif); }
+    .project-card p { margin:4px 0 0; color:var(--muted); font-size:11px; line-height:1.65; }
+    .note { margin:24px 0 70px; padding:18px 20px; border-left:3px solid var(--orange); color:var(--muted); background:#f0e9dd; font-size:11px; line-height:1.8; }
+    footer { padding:23px 0; border-top:1px solid var(--line); color:var(--muted); font-size:11px; }
+    footer .wrap { display:flex; justify-content:space-between; gap:16px; }
+    @media(max-width:780px) { .goal-grid { grid-template-columns:repeat(2,1fr); }.section-heading { align-items:flex-start; flex-direction:column; }.hero { padding:66px 0 58px; }.hero::after { right:-260px; } }
+    @media(max-width:560px) { .wrap { width:calc(100% - 34px); }.goal-grid,.contents { grid-template-columns:1fr; }.goal { min-height:0; }.goal h3 { margin-top:18px; }.developer { grid-template-columns:1fr; padding:25px; }.developer-name { justify-self:start; white-space:normal; }.project-card { grid-template-columns:1fr; }.project-mark { width:42px; height:42px; }.content-link { min-height:0; }.hero-actions a { flex:1 1 100%; justify-content:center; }.links { gap:12px; font-size:11px; }footer .wrap { flex-direction:column; } }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition-duration:.01ms!important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar"><nav class="nav wrap" aria-label="Navigation principale">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">ر</span><span>RIHLA<span style="color:var(--orange)">.</span></span></a>
+    <div class="links"><a href="index.html">Accueil</a><a href="arts.html">Arts</a><a href="musique.html">Musique</a><a href="galerie.html">Galerie</a><a href="parcours.html">Itinéraire</a><a href="traditions.html">Patrimoine</a><a href="gastronomie.html">Gastronomie</a><a href="quiz.html">Quiz</a><a href="espace-visiteurs.html">Espace visiteurs</a><a href="a-propos.html" aria-current="page">À propos</a></div>
+  </nav></header>
+  <main>
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow">Le carnet culturel Rihla</div>
+        <h1>Un voyage numérique au cœur des cultures du Maroc.</h1>
+        <p>Rihla rassemble des portes d’entrée pour découvrir les arts, les musiques, les traditions, les savoir-faire, les saveurs et les régions du Maroc. Le site mêle repères culturels et outils interactifs pour apprendre en explorant.</p>
+        <div class="hero-actions"><a href="#contenu">Explorer les rubriques <span aria-hidden="true">↓</span></a><a href="parcours.html">Composer un itinéraire <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+    <section class="content wrap" aria-labelledby="objectifsTitle">
+      <div class="section-heading">
+        <div><div class="eyebrow">Pourquoi Rihla ?</div><h2 id="objectifsTitle">Nos objectifs</h2></div>
+        <p>Une expérience conçue pour être accessible, curieuse et respectueuse de la diversité culturelle marocaine.</p>
+      </div>
+      <div class="goal-grid">
+        <article class="goal"><span class="goal-number">01 · TRANSMETTRE</span><h3>Faire découvrir</h3><p>Présenter des repères sur les arts, les histoires, les pratiques et les savoir-faire du Maroc.</p></article>
+        <article class="goal"><span class="goal-number">02 · VALORISER</span><h3>Mettre en lumière</h3><p>Faire une place aux expressions régionales et aux patrimoines vivants, anciens comme actuels.</p></article>
+        <article class="goal"><span class="goal-number">03 · PARTICIPER</span><h3>Apprendre en faisant</h3><p>Proposer une galerie à explorer, un quiz, des favoris et des itinéraires à composer.</p></article>
+        <article class="goal"><span class="goal-number">04 · RELIER</span><h3>Voyager avec respect</h3><p>Inviter à découvrir les cultures dans leur pluralité, sans les réduire à une seule image ou tradition.</p></article>
+      </div>
+    </section>
+    <section class="content wrap" id="contenu" aria-labelledby="contentsTitle">
+      <div class="section-heading">
+        <div><div class="eyebrow">Les escales du site</div><h2 id="contentsTitle">Que trouve-t-on sur Rihla&nbsp;?</h2></div>
+        <p>Chaque rubrique propose un angle différent; les liens ci-dessous vous y emmènent directement.</p>
+      </div>
+      <div class="contents">
+        <a class="content-link" href="arts.html"><span>01 · Expressions</span><strong>Arts &amp; culture</strong><small>Musique, danse, théâtre et arts décoratifs.</small></a>
+        <a class="content-link" href="musique.html"><span>02 · Écouter</span><strong>Musiques</strong><small>Styles, artistes et outils pour créer sa sélection.</small></a>
+        <a class="content-link" href="galerie.html"><span>03 · Regarder</span><strong>Galerie</strong><small>Photographies du Maroc, filtres et favoris.</small></a>
+        <a class="content-link" href="parcours.html"><span>04 · Préparer</span><strong>Itinéraire</strong><small>Composer des escales par région et par thème.</small></a>
+        <a class="content-link" href="traditions.html"><span>05 · Comprendre</span><strong>Patrimoine vivant</strong><small>Saveurs, architecture et célébrations.</small></a>
+        <a class="content-link" href="gastronomie.html"><span>06 · Goûter</span><strong>Gastronomie</strong><small>Spécialités présentées sur une carte interactive.</small></a>
+        <a class="content-link" href="quiz.html"><span>07 · Tester</span><strong>Quiz culturel</strong><small>Cinq questions pour apprendre en jouant.</small></a>
+        <a class="content-link" href="espace-visiteurs.html"><span>08 · Participer</span><strong>Espace visiteurs</strong><small>Un espace de compte, disponible lorsque l’authentification est configurée.</small></a>
+        <a class="content-link" href="index.html"><span>09 · Demander</span><strong>Assistant Rihla</strong><small>Suggestions et recherche locale dans le contenu du site.</small></a>
+      </div>
+    </section>
+    <section class="content wrap" aria-labelledby="developerTitle">
+      <div class="developer">
+        <div><div class="eyebrow">Éditeur &amp; conception</div><h2 id="developerTitle">Une aventure portée par</h2><p>Éditeur du site : GUEZRI Mohammed Taha.</p></div>
+        <div class="developer-name">GUEZRI Mohammed Taha</div>
+      </div>
+      <div class="project-card">
+        <div class="project-mark" aria-hidden="true">WEB</div>
+        <div>
+          <span>Projet inclus dans le modèle</span>
+          <strong>Création des sites WEB</strong>
+          <p>Rihla a été créé dans le cadre de ce projet pédagogique de création de site web.</p>
+        </div>
+      </div>
+      <p class="note">Rihla est un carnet de découverte et une sélection de ressources. Les cultures marocaines sont diverses et vivantes : les contenus du site sont des invitations à explorer, et non une définition exhaustive de chaque région ou communauté.</p>
+    </section>
+  </main>
+  <footer><div class="wrap"><a href="index.html">← Retour à l’accueil</a><span>Rihla · les cultures du Maroc</span></div></footer>
+  <script src="assistant.js" defer></script>
+</body>
+</html>

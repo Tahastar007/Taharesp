@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fbf6ed">
+  <meta name="description" content="Composez un itinéraire culturel personnalisé selon la région et les traditions marocaines qui vous intéressent.">
+  <title>Mon itinéraire culturel — Rihla</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper:#fbf6ed; --white:#fffdfa; --ink:#25231f; --muted:#71695f; --green:#174b40; --orange:#c95836; --line:#e9dac7; --saffron:#e4a834; --blue:#387c9c; --rose:#bb5275; --serif:"Playfair Display",Georgia,serif; --sans:"DM Sans",Arial,sans-serif; }
+    * { box-sizing:border-box; } html { scroll-behavior:smooth; scroll-padding-top:88px; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:var(--sans); }
+    a { color:inherit; text-decoration:none; } button,select { font:inherit; } .wrap { width:min(1050px,calc(100% - 44px)); margin:auto; }
+    .topbar { position:sticky; top:0; z-index:5; border-bottom:1px solid #e9dac7d9; background:#fbf6edf2; backdrop-filter:blur(14px); }
+    .nav { min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { display:flex; align-items:center; gap:10px; font-size:14px; font-weight:700; letter-spacing:-.04em; }
+    .mark { width:34px; height:34px; display:grid; place-items:center; border-radius:50%; color:#f5e8c9; background:var(--green); font:20px var(--serif); }
+    .links { display:flex; gap:20px; color:#595a52; font-size:12px; } .links a:hover,.links a[aria-current="page"] { color:var(--orange); }
+    .intro { padding:62px 0 34px; }
+    .eyebrow { color:var(--orange); font-size:10px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+    h1 { margin:14px 0 11px; font:500 clamp(41px,6vw,64px)/1.08 var(--serif); letter-spacing:-.04em; }
+    .intro p { max-width:640px; margin:0; color:var(--muted); font-size:13px; line-height:1.8; }
+    .planner { display:grid; grid-template-columns:.75fr 1.25fr; gap:22px; align-items:start; padding-bottom:72px; }
+    .controls { position:sticky; top:92px; padding:24px; color:white; background:linear-gradient(155deg,#174b40,#236e6b); }
+    .controls h2 { margin:0 0 20px; font:500 25px var(--serif); }
+    .field { margin-bottom:18px; }
+    .field label { display:block; margin-bottom:8px; color:#ffffffc8; font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    .field select { width:100%; min-height:46px; padding:0 12px; border:1px solid #ffffff50; border-radius:2px; color:white; background:#174b40; }
+    .field option { color:var(--ink); background:white; }
+    .build { width:100%; min-height:47px; margin-top:4px; border:0; border-radius:2px; color:#2b2418; background:#efb54c; font-size:12px; font-weight:700; cursor:pointer; transition:background .2s ease,transform .2s ease; }
+    .build:hover { background:#ffca66; transform:translateY(-1px); }
+    .helper { margin:14px 0 0; color:#ffffffb8; font-size:10px; line-height:1.7; }
+    .route { min-height:440px; padding:25px; border:1px solid var(--line); background:var(--white); }
+    .route-empty { min-height:386px; display:grid; place-items:center; padding:26px; color:var(--muted); background:linear-gradient(140deg,#f9f0df,#f1e4d4 54%,#e0efea); text-align:center; }
+    .empty-icon { margin-bottom:9px; color:var(--orange); font:52px var(--serif); }
+    .route-empty h2 { margin:0 0 8px; color:var(--ink); font:500 27px var(--serif); }
+    .route-empty p { max-width:300px; margin:0; font-size:12px; line-height:1.7; }
+    .route-heading { display:flex; justify-content:space-between; align-items:flex-end; gap:14px; margin-bottom:17px; }
+    .route-heading h2 { margin:6px 0 0; font:500 29px var(--serif); }
+    .route-heading p { max-width:250px; margin:0; color:var(--muted); font-size:11px; line-height:1.6; text-align:right; }
+    .progress-info { display:flex; justify-content:space-between; gap:12px; margin:18px 0 7px; color:var(--muted); font-size:10px; }
+    .progress { height:6px; overflow:hidden; border-radius:6px; background:#eee8dc; }
+    .progress span { width:0; height:100%; display:block; border-radius:6px; background:linear-gradient(90deg,#e5a331,#c95836); transition:width .25s ease; }
+    .stops { position:relative; display:grid; gap:12px; margin-top:20px; }
+    .stop { position:relative; display:grid; grid-template-columns:40px 1fr 28px; align-items:start; gap:12px; padding:16px 14px; border:1px solid var(--line); background:#fffefa; transition:background .2s ease,border .2s ease; }
+    .stop:nth-child(1) .stop-number { background:#c95836; }
+    .stop:nth-child(2) .stop-number { background:#287d76; }
+    .stop:nth-child(3) .stop-number { background:#397ca0; }
+    .stop.visited { border-color:#95b9a2; background:#edf5ee; }
+    .stop-number { width:34px; height:34px; display:grid; place-items:center; border-radius:50%; color:white; font:16px var(--serif); }
+    .stop h3 { margin:1px 0 5px; font:500 18px var(--serif); }
+    .stop p { margin:0; color:var(--muted); font-size:11px; line-height:1.7; }
+    .stop-tag { display:inline-block; margin-top:7px; color:var(--orange); font-size:9px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; }
+    .check { width:24px; height:24px; margin:4px 0 0; accent-color:var(--green); cursor:pointer; }
+    .route-actions { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-top:17px; }
+    .restart { padding:9px 12px; border:1px solid var(--line); color:var(--green); background:transparent; font-size:10px; font-weight:700; cursor:pointer; }
+    .route-message { color:var(--green); font:500 14px var(--serif); }
+    .inspiration { margin:0 0 62px; padding:25px; color:white; background:linear-gradient(105deg,#af4e48,#a34368 52%,#66476c); }
+    .inspiration strong { display:block; margin-bottom:7px; font:500 23px var(--serif); }
+    .inspiration p { max-width:740px; margin:0; color:#ffffffd8; font-size:12px; line-height:1.8; }
+    footer { padding:22px 0; border-top:1px solid var(--line); color:var(--muted); font-size:11px; }
+    footer .wrap { display:flex; justify-content:space-between; gap:16px; }
+    @media(max-width:760px) { .planner{grid-template-columns:1fr}.controls{position:static}.route{min-height:0} }
+    @media(max-width:500px) { .wrap{width:calc(100% - 34px)}.intro{padding-top:46px}.route{padding:16px}.route-heading{align-items:flex-start;flex-direction:column}.route-heading p{text-align:left}.stop{grid-template-columns:34px 1fr 25px;gap:9px;padding:13px 10px}.stop-number{width:30px;height:30px}footer .wrap{flex-direction:column}.links{gap:12px;font-size:11px}.links a:not([aria-current="page"]):nth-child(n+4){display:none} }
+    @media(prefers-reduced-motion:reduce) { html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important} }
+  </style>
+</head>
+<body>
+  <header class="topbar"><nav class="nav wrap" aria-label="Navigation principale">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">ر</span><span>RIHLA<span style="color:var(--orange)">.</span></span></a>
+    <div class="links"><a href="index.html">Accueil</a><a href="arts.html">Arts</a><a href="musique.html">Musique</a><a href="galerie.html">Galerie</a><a href="parcours.html" aria-current="page">Itinéraire</a><a href="traditions.html">Patrimoine</a><a href="a-propos.html">À propos</a></div>
+  </nav></header>
+  <main class="wrap">
+    <section class="intro"><div class="eyebrow">Une escapade à votre image</div><h1>Composez votre voyage culturel.</h1><p>Choisissez une région et ce qui vous anime. Rihla vous propose trois escales à votre rythme : cochez celles que vous avez découvertes et suivez votre progression.</p></section>
+    <section class="planner" aria-label="Générateur de parcours culturel">
+      <form class="controls" id="plannerForm">
+        <h2>À vous de choisir</h2>
+        <div class="field"><label for="region">Votre région</label><select id="region" name="region"><option value="marrakech">Marrakech-Safi</option><option value="fes">Fès-Meknès</option><option value="souss">Souss-Massa</option><option value="nord">Tanger-Tétouan</option><option value="oriental">L'Oriental</option><option value="sahara">Le Sahara</option></select></div>
+        <div class="field"><label for="interest">Votre curiosité</label><select id="interest" name="interest"><option value="art">Arts &amp; artisanat</option><option value="music">Musique &amp; danse</option><option value="food">Saveurs &amp; hospitalité</option><option value="architecture">Architecture &amp; jardins</option></select></div>
+        <button class="build" type="submit">Composer mon parcours <span aria-hidden="true">→</span></button>
+        <p class="helper">Un itinéraire d'inspiration pour préparer vos découvertes. Les activités et sites indiqués sont à vérifier selon les horaires et les conditions sur place.</p>
+      </form>
+      <div class="route" id="route" aria-live="polite">
+        <div class="route-empty"><div><div class="empty-icon" aria-hidden="true">⌁</div><h2>Le voyage commence par un choix.</h2><p>Sélectionnez une région et un thème pour faire apparaître vos trois escales.</p></div></div>
+      </div>
+    </section>
+    <aside class="inspiration"><strong>Voyager avec curiosité et respect.</strong><p>Les cultures marocaines sont plurielles et vivantes. Les traditions évoluent selon les communautés, les familles et les générations : cet itinéraire est une invitation à découvrir, pas une définition unique d'une région.</p></aside>
+  </main>
+  <footer><div class="wrap"><a href="index.html">← Retour à l'accueil</a><span>Rihla · carnet culturel du Maroc</span></div></footer>
+  <script>
+    const destinations = {
+      marrakech: { name:"Marrakech-Safi", stops:[["La médina de Marrakech","Parcourez les ruelles et observez le travail des artisans dans la ville ancienne.","Architecture"],["Les ateliers de la médina","Découvrez le zellige, la dinanderie et les savoir-faire transmis entre artisans.","Artisanat"],["Un moment de partage","Prenez le temps d'écouter les récits, les rythmes et les saveurs qui font vivre la place et ses alentours.","Culture vivante"]] },
+      fes: { name:"Fès-Meknès", stops:[["La médina de Fès","Explorez les ruelles de la médina et les métiers d'art autour de ses fondouks et ateliers.","Patrimoine"],["Les arts du geste","Repérez la céramique, le zellige, la dinanderie et le travail du cuir dans les ateliers de la ville.","Artisanat"],["Poésie et musique","Laissez-vous guider par les traditions musicales et poétiques de la région, du malhoun aux répertoires andalous.","Culture vivante"]] },
+      souss: { name:"Souss-Massa", stops:[["Les paysages du Souss","Prenez le temps de découvrir les paysages entre montagnes, arganiers et côte atlantique.","Paysage"],["Les traditions amazighes","Rencontrez les tissages, bijoux et récits qui racontent des histoires locales, dans le respect des communautés.","Artisanat"],["Le rythme de la fête","Découvrez les danses et chants collectifs de la région à l'occasion de rassemblements locaux.","Culture vivante"]] },
+      nord: { name:"Tanger-Tétouan", stops:[["Les ruelles de Tétouan","Parcourez les quartiers de la médina et observez les détails des portes et des maisons.","Architecture"],["Artisans du Nord","Broderies, bois peint et arts décoratifs racontent les échanges méditerranéens de la région.","Artisanat"],["Une escale en musique","La poésie chantée et les répertoires andalous accompagnent les traditions musicales des villes du Nord.","Culture vivante"]] },
+      oriental: { name:"L'Oriental", stops:[["Les horizons de l'Oriental","Découvrez les paysages ouverts et les villes de l'Est marocain à votre rythme.","Paysage"],["Les savoir-faire régionaux","Tissages, poterie et bijoux témoignent des pratiques artisanales des communautés locales.","Artisanat"],["Des sons populaires","Écoutez les musiques et les chants de la région, reflet de ses rencontres et de ses histoires.","Culture vivante"]] },
+      sahara: { name:"Le Sahara", stops:[["Les paysages du désert","Observez les couleurs et les lumières du paysage saharien en privilégiant les visites respectueuses de l'environnement.","Paysage"],["Poésie hassanie","Découvrez la poésie orale et les récits transmis dans les cultures sahariennes, en vous laissant guider par les voix locales.","Culture vivante"],["L'hospitalité du thé","Partagez un moment d'accueil et de conversation pour découvrir l'importance de l'hospitalité dans la région.","Tradition"]] }
+    };
+
+    const interestLabels = {
+      art:"Arts & artisanat",
+      music:"Musique & danse",
+      food:"Saveurs & hospitalité",
+      architecture:"Architecture & jardins"
+    };
+    const interestTitles = {
+      art:"À la rencontre des artisans",
+      music:"Au rythme de la région",
+      food:"À table et en partage",
+      architecture:"Lire les lieux autrement"
+    };
+    const interestDescriptions = {
+      art:"Gardez l'œil sur les formes, les motifs et les matières des œuvres artisanales.",
+      music:"Tendez l'oreille aux rythmes et aux traditions musicales portées par les habitants.",
+      food:"Découvrez les produits, les recettes et les gestes d'accueil propres à la région.",
+      architecture:"Observez les portes, les patios, les jardins et les matériaux des lieux visités."
+    };
+    const plannerForm = document.getElementById("plannerForm");
+    const route = document.getElementById("route");
+
+    function updateProgress() {
+      const checked = route.querySelectorAll(".check:checked").length;
+      const total = route.querySelectorAll(".check").length;
+      const progress = route.querySelector(".progress span");
+      if (!progress) return;
+      progress.style.width = `${total ? checked / total * 100 : 0}%`;
+      route.querySelector(".progress").setAttribute("aria-valuenow", String(checked));
+      route.querySelector(".progress-info span:last-child").textContent = `${checked} / ${total} escales`;
+      const message = route.querySelector(".route-message");
+      message.textContent = checked === total ? "Bravo, toutes les escales sont cochées !" : checked ? "Beau début de voyage !" : "À vous de jouer !";
+      route.querySelectorAll(".stop").forEach((stop, index) => {
+        stop.classList.toggle("visited", route.querySelectorAll(".check")[index].checked);
+      });
+    }
+
+    plannerForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const region = destinations[document.getElementById("region").value];
+      const interest = document.getElementById("interest").value;
+      const stops = region.stops.map((stop, index) => ({
+        title: index === 2 ? interestTitles[interest] : stop[0],
+        description: index === 2 ? interestDescriptions[interest] : stop[1],
+        tag: index === 2 ? interestLabels[interest] : stop[2]
+      }));
+      const heading = document.createElement("div");
+      heading.className = "route-heading";
+      const titleWrap = document.createElement("div");
+      const eyebrow = document.createElement("span");
+      eyebrow.className = "eyebrow";
+      eyebrow.textContent = "Votre escale sur mesure";
+      const title = document.createElement("h2");
+      title.textContent = region.name;
+      titleWrap.append(eyebrow, title);
+      const description = document.createElement("p");
+      description.textContent = `Un parcours inspiré par : ${interestLabels[interest]}.`;
+      heading.append(titleWrap, description);
+      const progressInfo = document.createElement("div");
+      progressInfo.className = "progress-info";
+      progressInfo.innerHTML = "<span>Votre progression</span><span>0 / 3 escales</span>";
+      const progress = document.createElement("div");
+      progress.className = "progress";
+      progress.setAttribute("role", "progressbar");
+      progress.setAttribute("aria-label", "Progression des escales");
+      progress.setAttribute("aria-valuemin", "0");
+      progress.setAttribute("aria-valuemax", String(stops.length));
+      progress.setAttribute("aria-valuenow", "0");
+      const progressFill = document.createElement("span");
+      progress.append(progressFill);
+      const list = document.createElement("div");
+      list.className = "stops";
+
+      stops.forEach((stop, index) => {
+        const card = document.createElement("article");
+        card.className = "stop";
+        const number = document.createElement("span");
+        number.className = "stop-number";
+        number.textContent = `0${index + 1}`;
+        const content = document.createElement("div");
+        const stopTitle = document.createElement("h3");
+        stopTitle.textContent = stop.title;
+        const stopDescription = document.createElement("p");
+        stopDescription.textContent = stop.description;
+        const tag = document.createElement("span");
+        tag.className = "stop-tag";
+        tag.textContent = stop.tag;
+        content.append(stopTitle, stopDescription, tag);
+        const checkbox = document.createElement("input");
+        checkbox.className = "check";
+        checkbox.type = "checkbox";
+        checkbox.setAttribute("aria-label", `J'ai découvert : ${stop.title}`);
+        checkbox.addEventListener("change", updateProgress);
+        card.append(number, content, checkbox);
+        list.append(card);
+      });
+
+      const actions = document.createElement("div");
+      actions.className = "route-actions";
+      const message = document.createElement("strong");
+      message.className = "route-message";
+      message.textContent = "À vous de jouer !";
+      const reset = document.createElement("button");
+      reset.className = "restart";
+      reset.type = "button";
+      reset.textContent = "Réinitialiser les escales";
+      reset.addEventListener("click", () => {
+        route.querySelectorAll(".check").forEach(checkbox => { checkbox.checked = false; });
+        updateProgress();
+      });
+      actions.append(message, reset);
+      route.replaceChildren(heading, progressInfo, progress, list, actions);
+      route.scrollIntoView({ behavior:"smooth", block:"nearest" });
+    });
+  </script>
+  <script src="assistant.js" defer></script>
+</body>
+</html>

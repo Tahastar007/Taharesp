@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f4ed">
+  <meta name="description" content="Créez un compte visiteur Rihla pour rejoindre la communauté des amoureux de la culture marocaine.">
+  <title>Espace visiteurs — Rihla</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper:#fbf6ed; --white:#fffdfa; --ink:#25231f; --muted:#71695f; --green:#174b40; --orange:#c95836; --line:#e9dac7; --serif:"Playfair Display",Georgia,serif; --sans:"DM Sans",Arial,sans-serif; }
+    * { box-sizing:border-box; } body { min-height:100vh; display:flex; flex-direction:column; margin:0; color:var(--ink); background:var(--paper); font-family:var(--sans); }
+    a { color:inherit; text-decoration:none; } .wrap { width:min(1050px,calc(100% - 42px)); margin:auto; }
+    .topbar { position:sticky; top:0; z-index:4; border-bottom:1px solid #e8e2d6d9; background:#f7f4edeF; backdrop-filter:blur(12px); }
+    .nav { min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { display:flex; align-items:center; gap:10px; font-size:14px; font-weight:700; letter-spacing:-.04em; }
+    .mark { width:34px; height:34px; display:grid; place-items:center; border-radius:50%; color:#f5e8c9; background:var(--green); font:20px var(--serif); }
+    .links { display:flex; gap:23px; color:#595a52; font-size:12px; } .links a:hover,.links a[aria-current="page"] { color:var(--orange); }
+    main { flex:1; padding:62px 0 74px; }
+    .layout { display:grid; grid-template-columns:.9fr 1.1fr; gap:55px; align-items:center; }
+    .eyebrow { color:var(--orange); font-size:10px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+    h1 { margin:14px 0; font:500 clamp(41px,5.5vw,62px)/1.08 var(--serif); letter-spacing:-.04em; }
+    .intro { max-width:410px; color:var(--muted); font-size:13px; line-height:1.85; }
+    .promise { margin-top:27px; padding-top:17px; border-top:1px solid var(--line); color:var(--green); font:500 17px/1.6 var(--serif); }
+    .visitor-photo { height:230px; margin-top:23px; overflow:hidden; border-radius:3px 58px 3px 3px; background:#d8ccb8; }
+    .visitor-photo img { width:100%; height:100%; display:block; object-fit:cover; object-position:center 52%; }
+    .card { padding:clamp(22px,4vw,39px); border:1px solid var(--line); background:var(--white); box-shadow:0 15px 48px #24251f0a; }
+    .tabs { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:25px; padding:4px; background:#f0ede5; }
+    .tab { min-height:40px; border:0; color:var(--muted); background:transparent; font-size:11px; font-weight:600; cursor:pointer; }
+    .tab[aria-selected="true"] { color:var(--green); background:var(--white); box-shadow:0 1px 5px #24251f12; }
+    .form-title { margin:0 0 19px; font:500 25px var(--serif); }
+    .field { margin-bottom:15px; }
+    .field label { display:block; margin-bottom:7px; color:#55574e; font-size:11px; font-weight:600; }
+    .field input { width:100%; min-height:45px; padding:0 12px; border:1px solid var(--line); border-radius:2px; color:var(--ink); background:white; font:13px var(--sans); }
+    .field input:focus { outline:2px solid #214f4055; border-color:var(--green); }
+    .primary { width:100%; min-height:47px; margin-top:4px; border:0; border-radius:2px; color:white; background:var(--green); font-size:12px; font-weight:700; cursor:pointer; }
+    .primary:hover { background:#193d32; } .primary:disabled { opacity:.55; cursor:wait; }
+    .notice { margin:18px 0 0; padding:12px 13px; border:1px solid #e7d8b8; color:#6b5633; background:#faf5e8; font-size:11px; line-height:1.65; }
+    .status { min-height:24px; margin:13px 0 0; color:var(--green); font-size:12px; line-height:1.65; }
+    .status[data-kind="error"] { color:#a84036; }
+    .account { padding:10px 0; }
+    .account[hidden], form[hidden] { display:none; }
+    .account h2 { margin:0 0 8px; font:500 27px var(--serif); }
+    .account p { color:var(--muted); font-size:12px; line-height:1.7; }
+    .account .primary { margin-top:12px; }
+    footer { padding:23px 0; border-top:1px solid var(--line); color:var(--muted); font-size:11px; }
+    footer .wrap { display:flex; justify-content:space-between; gap:16px; }
+    @media(max-width:740px) { main{padding:42px 0 56px}.layout{grid-template-columns:1fr;gap:26px}.promise{margin-top:17px} }
+    @media(max-width:460px) { .wrap{width:calc(100% - 32px)}.links{gap:12px;font-size:11px}.links a:not([aria-current="page"]):nth-child(n+4){display:none}footer .wrap{flex-direction:column} }
+  </style>
+</head>
+<body>
+  <header class="topbar"><nav class="nav wrap" aria-label="Navigation principale">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">ر</span><span>RIHLA<span style="color:var(--orange)">.</span></span></a>
+    <div class="links"><a href="index.html">Accueil</a><a href="arts.html">Arts</a><a href="musique.html">Musique</a><a href="galerie.html">Galerie</a><a href="parcours.html">Itinéraire</a><a href="traditions.html">Patrimoine</a><a href="espace-visiteurs.html" aria-current="page">Espace visiteurs</a><a href="a-propos.html">À propos</a></div>
+  </nav></header>
+  <main><div class="layout wrap">
+    <section>
+      <div class="eyebrow">Bienvenue dans la communauté</div>
+      <h1>Le Maroc se découvre ensemble.</h1>
+      <p class="intro">Créez votre espace visiteur Rihla pour rejoindre une communauté curieuse des arts, des traditions et des cultures marocaines.</p>
+      <p class="promise">Un lieu de découverte, de partage et de respect des héritages vivants.</p>
+      <div class="visitor-photo"><img src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Rue animée d'une médina marocaine, entre héritage et vie quotidienne" loading="lazy"></div>
+    </section>
+    <section class="card" aria-label="Connexion et inscription">
+      <div class="tabs" role="tablist" aria-label="Choisir une action">
+        <button class="tab" id="signupTab" role="tab" type="button" aria-selected="true" aria-controls="signupForm">Créer un compte</button>
+        <button class="tab" id="signinTab" role="tab" type="button" aria-selected="false" aria-controls="signinForm">Se connecter</button>
+      </div>
+      <form id="signupForm">
+        <h2 class="form-title">Rejoignez Rihla</h2>
+        <div class="field"><label for="fullName">Votre nom</label><input id="fullName" name="name" type="text" autocomplete="name" maxlength="80" required></div>
+        <div class="field"><label for="signupEmail">Adresse e-mail</label><input id="signupEmail" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+        <div class="field"><label for="signupPassword">Mot de passe (8 caractères minimum)</label><input id="signupPassword" name="password" type="password" autocomplete="new-password" minlength="8" required></div>
+        <button class="primary" type="submit">Créer mon compte</button>
+      </form>
+      <form id="signinForm" hidden>
+        <h2 class="form-title">Heureux de vous retrouver</h2>
+        <div class="field"><label for="signinEmail">Adresse e-mail</label><input id="signinEmail" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+        <div class="field"><label for="signinPassword">Mot de passe</label><input id="signinPassword" name="password" type="password" autocomplete="current-password" required></div>
+        <button class="primary" type="submit">Se connecter</button>
+      </form>
+      <div class="account" id="accountPanel" hidden aria-live="polite">
+        <h2>Bienvenue sur Rihla !</h2>
+        <p id="accountEmail"></p>
+        <p>Votre session sécurisée est gérée par Supabase Auth.</p>
+        <button class="primary" id="signoutButton" type="button">Se déconnecter</button>
+      </div>
+      <p class="notice" id="setupNotice">Connexion Supabase non configurée : créez un projet, activez l'inscription par e-mail et renseignez son URL et sa clé publique anon/publishable dans <code>supabase-config.js</code>. Réglez aussi la Site URL dans Auth → URL Configuration. Les inscriptions restent désactivées tant que ce projet n'est pas configuré. Ne mettez jamais une clé <code>service_role</code> sur le site.</p>
+      <p class="status" id="authStatus" role="status" aria-live="polite"></p>
+    </section>
+  </div></main>
+  <footer><div class="wrap"><a href="index.html">← Retour à l'accueil</a><span>Rihla · votre espace culturel</span></div></footer>
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const signupTab = document.getElementById("signupTab");
+    const signinTab = document.getElementById("signinTab");
+    const signupForm = document.getElementById("signupForm");
+    const signinForm = document.getElementById("signinForm");
+    const accountPanel = document.getElementById("accountPanel");
+    const setupNotice = document.getElementById("setupNotice");
+    const authStatus = document.getElementById("authStatus");
+    const submitButtons = document.querySelectorAll(".primary[type='submit']");
+    let supabaseClient = null;
+
+    function showStatus(message, kind = "info") {
+      authStatus.textContent = message;
+      authStatus.dataset.kind = kind;
+    }
+
+    function setTab(mode) {
+      const signupSelected = mode === "signup";
+      signupTab.setAttribute("aria-selected", String(signupSelected));
+      signinTab.setAttribute("aria-selected", String(!signupSelected));
+      signupForm.hidden = !signupSelected;
+      signinForm.hidden = signupSelected;
+      showStatus("");
+    }
+
+    function showSession(session) {
+      const isSignedIn = Boolean(session);
+      signupTab.hidden = isSignedIn;
+      signinTab.hidden = isSignedIn;
+      signupForm.hidden = isSignedIn || signupTab.getAttribute("aria-selected") !== "true";
+      signinForm.hidden = isSignedIn || signinTab.getAttribute("aria-selected") !== "true";
+      accountPanel.hidden = !isSignedIn;
+      if (isSignedIn) {
+        document.getElementById("accountEmail").textContent = session.user.email || "Compte connecté";
+      }
+    }
+
+    function isConfigured(config) {
+      return config && /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(config.url)
+        && typeof config.anonKey === "string"
+        && config.anonKey.length > 20
+        && !config.anonKey.includes("VOTRE_CLE");
+    }
+
+    signupTab.addEventListener("click", () => setTab("signup"));
+    signinTab.addEventListener("click", () => setTab("signin"));
+
+    document.getElementById("signupForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!supabaseClient) {
+        showStatus("Pour activer la création de compte, configurez l'URL et la clé publique anon dans supabase-config.js.", "error");
+        return;
+      }
+      const formData = new FormData(signupForm);
+      const name = String(formData.get("name")).trim();
+      const email = String(formData.get("email")).trim();
+      const password = String(formData.get("password"));
+      setLoading(true);
+      const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: { data: { full_name: name } }
+      });
+      setLoading(false);
+      if (error) {
+        showStatus(`Impossible de créer le compte : ${error.message}`, "error");
+        return;
+      }
+      if (data.session) {
+        showSession(data.session);
+        showStatus("Votre compte est créé et vous êtes connecté.");
+      } else {
+        setTab("signin");
+        showStatus("Inscription enregistrée. Consultez votre boîte e-mail pour confirmer votre adresse avant de vous connecter.");
+      }
+    });
+
+    document.getElementById("signinForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!supabaseClient) {
+        showStatus("Pour activer la connexion, configurez l'URL et la clé publique anon dans supabase-config.js.", "error");
+        return;
+      }
+      const formData = new FormData(signinForm);
+      const email = String(formData.get("email")).trim();
+      const password = String(formData.get("password"));
+      setLoading(true);
+      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      setLoading(false);
+      if (error) {
+        showStatus(`Connexion impossible : ${error.message}`, "error");
+        return;
+      }
+      showSession(data.session);
+      showStatus("Vous êtes connecté à votre espace visiteur.");
+    });
+
+    document.getElementById("signoutButton").addEventListener("click", async () => {
+      const { error } = await supabaseClient.auth.signOut();
+      if (error) {
+        showStatus(`Déconnexion impossible : ${error.message}`, "error");
+        return;
+      }
+      showSession(null);
+      setTab("signup");
+      showStatus("Vous êtes déconnecté.");
+    });
+
+    function setLoading(isLoading) {
+      submitButtons.forEach(button => {
+        button.disabled = isLoading;
+        button.textContent = isLoading ? "Veuillez patienter…" : button.form.id === "signupForm" ? "Créer mon compte" : "Se connecter";
+      });
+    }
+
+    if (isConfigured(window.RIHLA_SUPABASE_CONFIG) && window.supabase?.createClient) {
+      setupNotice.hidden = true;
+      supabaseClient = window.supabase.createClient(
+        window.RIHLA_SUPABASE_CONFIG.url,
+        window.RIHLA_SUPABASE_CONFIG.anonKey
+      );
+      supabaseClient.auth.getSession().then(({ data, error }) => {
+        if (error) {
+          showStatus(`Impossible de vérifier la session : ${error.message}`, "error");
+          return;
+        }
+        showSession(data.session);
+      });
+      supabaseClient.auth.onAuthStateChange((_event, session) => showSession(session));
+    } else if (isConfigured(window.RIHLA_SUPABASE_CONFIG)) {
+      showStatus("La bibliothèque Supabase n'a pas pu être chargée. Vérifiez votre connexion Internet et rechargez cette page.", "error");
+    }
+  </script>
+  <script src="assistant.js" defer></script>
+</body>
+</html>
